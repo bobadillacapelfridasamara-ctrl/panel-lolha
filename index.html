@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de control | Lol Ha</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <img src="img/logo.png" alt="Logo de Lol Ha" class="logo">
+    <h1>Panel de control Lol Ha</h1>
+  </header>
+
+  <nav class="menu">
+    <button class="tab activo" data-vista="resumen">Resumen</button>
+    <button class="tab" data-vista="reservas">Reservas</button>
+    <button class="tab" data-vista="concierges">Concierges y lugares</button>
+    <button class="tab" data-vista="terapeutas">Terapeutas</button>
+    <button class="tab" data-vista="locales">Clientes locales</button>
+  </nav>
+
+  <main>
+    <section id="resumen" class="vista">
+      <h2>Resumen general</h2>
+      <div id="kpis"></div>
+      <h3>Ingresos por mes</h3>
+      <div id="grafica-mes" class="grafica"></div>
+    </section>
+
+    <section id="reservas" class="vista" style="display:none">
+      <h2>Reservas</h2>
+      <label for="buscar">Buscar por concierge, lugar o terapeuta</label>
+      <input type="text" id="buscar" placeholder="Escribe para filtrar...">
+      <div class="tabla-wrap">
+        <table id="tabla-reservas">
+          <thead><tr><th>Fecha</th><th>Origen</th><th>Lugar</th><th>Terapeuta</th><th>Horario</th><th>Masajes</th><th>Duración</th><th>Cobrado</th><th>Pago a terapeuta</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="concierges" class="vista" style="display:none">
+      <h2>Concierges y lugares</h2>
+      <div id="grafica-origen" class="grafica"></div>
+      <div id="detalle-origen" class="detalle">Pasa el cursor o da clic en una barra para ver el detalle.</div>
+    </section>
+
+    <section id="terapeutas" class="vista" style="display:none">
+      <h2>Rotación de terapeutas</h2>
+      <div id="grafica-terapeutas" class="grafica"></div>
+      <p id="nota-equidad"></p>
+    </section>
+
+    <section id="locales" class="vista" style="display:none">
+      <h2>Clientes locales</h2>
+      <div class="tabla-wrap">
+        <table id="tabla-locales">
+          <thead><tr><th>Fecha</th><th>Lugar</th><th>Terapeuta</th><th>Horario</th><th>Masajes</th><th>Duración</th><th>Cobrado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
